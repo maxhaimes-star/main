@@ -1,5 +1,7 @@
 # Dad's Exercises
 
+Live at https://dads-exercises-6c9d65.web.app (Firebase project `dads-exercises-6c9d65`).
+
 A shared daily exercise tracker for Dad: one static page (no build step), saved to iPhone home screens as an app. No logins; every phone sees the same data live through Firestore.
 
 - `public/`: the website (HTML/CSS/vanilla JS, Firebase SDK vendored in `public/vendor/`, Nunito font in `public/fonts/`)
@@ -11,7 +13,7 @@ A shared daily exercise tracker for Dad: one static page (no build step), saved 
 
 ```bash
 npx firebase-tools login
-npx firebase-tools deploy --project YOUR_PROJECT_ID
+npx firebase-tools deploy
 ```
 
 ## Data
