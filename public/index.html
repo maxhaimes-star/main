@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dad's Exercises</title>
+  <meta name="description" content="Dad's daily exercises, shared with the family.">
+
+  <!-- PWA / iPhone home screen -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Exercises">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#99EBAA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#042F12" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="app">
+    <header class="top">
+      <h1>Dad's exercises</h1>
+      <p id="today-date" class="date"></p>
+      <p id="count" class="count" aria-live="polite">0 of 4</p>
+      <div id="segments" class="segments" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p id="sync" class="sync" aria-live="polite"></p>
+    </header>
+
+    <div id="setup" class="card setup" hidden>
+      <h2>Almost ready</h2>
+      <p>This page isn't connected to its database yet. Fill in <code>public/firebase-config.js</code> and deploy again.</p>
+    </div>
+
+    <!-- Walk -->
+    <section class="card" id="card-walk">
+      <div class="card-head">
+        <h2>Walk</h2>
+        <span class="badge" id="walk-badge">Done ✓</span>
+      </div>
+      <p class="big"><span id="walk-value">0</span> of 30 min</p>
+      <div class="bar" role="progressbar" aria-label="Walk progress" aria-valuemin="0" aria-valuemax="30" id="walk-bar"><div class="fill"></div></div>
+      <div class="buttons three">
+        <button type="button" class="btn primary" data-walk="5">+5</button>
+        <button type="button" class="btn primary" data-walk="15">+15</button>
+        <button type="button" class="btn secondary" data-walk="-5" aria-label="Minus 5 minutes">−5</button>
+      </div>
+    </section>
+
+    <!-- Standing -->
+    <section class="card" id="card-stand">
+      <div class="card-head">
+        <h2>Standing</h2>
+        <span class="badge" id="stand-badge">Done ✓</span>
+      </div>
+      <p class="big"><span id="stand-value">0</span> of <span class="stand-goal">5</span> min</p>
+      <div class="bar" role="progressbar" aria-label="Standing progress" aria-valuemin="0" id="stand-bar"><div class="fill"></div></div>
+      <div class="buttons three">
+        <button type="button" class="btn primary" data-stand="1">+1</button>
+        <button type="button" class="btn primary" id="stand-did">Did <span class="stand-goal">5</span> min</button>
+        <button type="button" class="btn secondary" data-stand="-1" aria-label="Minus 1 minute">−1</button>
+      </div>
+      <div class="goal-row">
+        <span class="goal-label">Daily goal: <strong><span class="stand-goal">5</span> min</strong></span>
+        <div class="goal-buttons">
+          <button type="button" class="btn secondary small-sq" id="goal-down" aria-label="Lower standing goal by 1 minute">−1</button>
+          <button type="button" class="btn secondary small-sq" id="goal-up" aria-label="Raise standing goal by 1 minute">+1</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jenna's exercises -->
+    <button type="button" class="card check-card" id="card-jenna" aria-pressed="false">
+      <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span class="check-text">
+        <span class="check-title">Jenna's exercises</span>
+        <span class="check-sub" id="jenna-sub">Tap when done</span>
+      </span>
+    </button>
+
+    <!-- Arm exercises -->
+    <button type="button" class="card check-card" id="card-arms" aria-pressed="false">
+      <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span class="check-text">
+        <span class="check-title">Arm exercises</span>
+        <span class="check-sub" id="arms-sub">Tap when done</span>
+      </span>
+    </button>
+
+    <!-- History -->
+    <section class="card history">
+      <h2>Last 2 weeks</h2>
+      <table>
+        <thead>
+          <tr><th scope="col"><span class="sr">Day</span></th><th scope="col">Walk</th><th scope="col">Stand</th><th scope="col">Jenna</th><th scope="col">Arms</th></tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+      <div class="legend">
+        <span><i class="cell done"></i> Done</span>
+        <span><i class="cell started"></i> Started</span>
+        <span><i class="cell none"></i> Nothing</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

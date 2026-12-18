@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// No logins: anyone with the link can read and write, but only these two
+// document shapes are accepted. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // log/{YYYY-MM-DD}_{item}
+    match /log/{id} {
+      allow read: if true;
+      allow create, update: if validLog(id, request.resource.data);
+      allow delete: if false;
+    }
+
+    // plan/main
+    match /plan/{docId} {
+      allow read: if docId == 'main';
+      allow create, update: if docId == 'main'
+        && request.resource.data.keys().hasOnly(['standGoal'])
+        && request.resource.data.standGoal is int
+        && request.resource.data.standGoal >= 1
+        && request.resource.data.standGoal <= 120;
+      allow delete: if false;
+    }
+
+    function validLog(id, d) {
+      return d.keys().hasAll(['date', 'item', 'value', 'goal', 'at'])
+        && d.keys().hasOnly(['date', 'item', 'value', 'goal', 'at'])
+        && d.date is string
+        && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.item in ['walk', 'stand', 'jenna', 'arms']
+        && id == d.date + '_' + d.item
+        && d.value is int && d.value >= 0 && d.value <= 1440
+        && d.goal is int && d.goal >= 1 && d.goal <= 1440
+        && d.at is timestamp && d.at == request.time;
+    }
+
+    // Default: deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

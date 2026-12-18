@@ -1,15 +1,20 @@
-# main
+# Dad's Exercises
 
-My first GitHub repository, set up with Claude Code.
+A shared daily exercise tracker for Dad: one static page (no build step), saved to iPhone home screens as an app. No logins; every phone sees the same data live through Firestore.
 
-## How this works
+- `public/`: the website (HTML/CSS/vanilla JS, Firebase SDK vendored in `public/vendor/`, Nunito font in `public/fonts/`)
+- `public/firebase-config.js`: the Firebase web config (public values)
+- `firestore.rules`: no-auth rules that allow only `log/{date}_{item}` and `plan/main` with the expected fields
+- `firebase.json`: Hosting + Firestore config
 
-- **Repository**: a project folder that lives on GitHub and keeps the full history of every change.
-- **Commit**: a saved snapshot of your files, with a short message describing what changed.
-- **Branch**: a separate line of work. Changes are made on a branch, then merged into the main one.
-- **Pull request (PR)**: a request to merge a branch, where you can review the changes first.
+## Deploy
 
-## Working with Claude
+```bash
+npx firebase-tools login
+npx firebase-tools deploy --project YOUR_PROJECT_ID
+```
 
-Ask Claude in plain language, e.g. "make a website", "add a to-do app", "write a Python script that...".
-Claude writes the code, commits it, and pushes it to this repository.
+## Data
+
+- `log/{YYYY-MM-DD}_{item}`: `{ date, item, value, goal, at }`, where item is `walk`, `stand`, `jenna` or `arms`. Walk and standing values are minutes; the two check items are 0 or 1.
+- `plan/main`: `{ standGoal }`
